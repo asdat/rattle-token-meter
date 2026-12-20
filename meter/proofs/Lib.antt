@@ -1,0 +1,10 @@
+from Prim.Native.Nat use ℕ, ◌*◌, ◌≤◌
+from native.Nat use mul-le-mul
+from Rattle.core.specs.Lemmas.Auto use auto
+
+-- Each line item has at most a billion units at a billion subunits each.
+mod _ (a b : ℕ) where
+  pub charge_bound : a ≤ 1000000000 → b ≤ 1000000000 → a * b ≤ 1000000000 * 1000000000
+  charge_bound first second = mul-le-mul first second
+
+pub ruleset default_tactic = (auto, charge_bound)

@@ -1,0 +1,26 @@
+// Input includes cached tokens. All prices are integer subunits per token.
+#[total]
+pub fn step(
+    input: u64, cached: u64, output: u64,
+    regular_rate: u64, cache_rate: u64, output_rate: u64,
+) -> (u64, u64, u64, u64, u64, u64)
+    ensures { result.5 ≤ 1 }
+    ensures split { result.5 ≡ 1 → result.0 + cached ≡ input }
+    ensures regular { result.5 ≡ 1 → result.1 ≡ result.0 * regular_rate }
+    ensures cache { result.5 ≡ 1 → result.2 ≡ cached * cache_rate }
+    ensures generated { result.5 ≡ 1 → result.3 ≡ output * output_rate }
+    ensures sum { result.4 ≡ result.1 + result.2 + result.3 }
+    ensures counts { result.5 ≡ 1 → (cached ≤ input) × (input ≤ 1000000000) × (output ≤ 1000000000) }
+    ensures prices { result.5 ≡ 1 → (regular_rate ≤ 1000000000) × (cache_rate ≤ 1000000000) × (output_rate ≤ 1000000000) }
+    ensures invalid { result.5 ≡ 0 → (result.0 ≡ 0) × (result.1 ≡ 0) × (result.2 ≡ 0) × (result.3 ≡ 0) × (result.4 ≡ 0) }
+    ensures complete { cached ≤ input → input ≤ 1000000000 → output ≤ 1000000000 → regular_rate ≤ 1000000000 → cache_rate ≤ 1000000000 → output_rate ≤ 1000000000 → result.5 ≡ 1 }
+{
+    let reject = (0, 0, 0, 0, 0, 0);
+    if cached > input || input > 1000000000 || output > 1000000000 {
+        return reject;
+    }
+    if regular_rate <= 1000000000 && cache_rate <= 1000000000 && output_rate <= 1000000000 {
+        return (input - cached, (input - cached) * regular_rate, cached * cache_rate, output * output_rate, (input - cached) * regular_rate + cached * cache_rate + output * output_rate, 1);
+    }
+    reject
+}
