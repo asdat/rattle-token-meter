@@ -1,0 +1,4 @@
+ok=1 uncached=600 regular=1800 cached=400 output=1000 total=3200
+ok=1 uncached=0 regular=0 cached=1000 output=0 total=1000
+ok=0 uncached=0 regular=0 cached=0 output=0 total=0
+ok=1 uncached=1000000000 regular=1000000000000000000 cached=0 output=1000000000000000000 total=2000000000000000000

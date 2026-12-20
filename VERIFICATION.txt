@@ -1,0 +1,20 @@
+262144 reference cases passed
+source_contracts UNSAT
+missing_return_or_overflow UNSAT
+admission UNSAT
+split UNSAT
+items UNSAT
+exact UNSAT
+sum UNSAT
+maximum UNSAT
+rejection UNSAT
+source_equals_mir UNSAT
+Demo replay passed
+Detected missing_return_or_overflow cached > input => cached < input
+Detected admission input > 1000000000 => input >= 1000000000
+Detected admission || output > 1000000000 => [removed]
+Detected split (input - cached, => (input,
+Detected items cached * cache_rate, => cached * regular_rate,
+Detected exact + cached * cache_rate + => + cached * regular_rate +
+Detected sum + output * output_rate, 1 => + output, 1
+Detected rejection 0, 0, 0, 0, 0, 0 => 0, 0, 0, 0, 1, 0
